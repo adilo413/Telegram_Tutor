@@ -1,0 +1,15 @@
+"use strict";(()=>{var e={};e.id=842,e.ids=[842],e.modules={517:e=>{e.exports=require("next/dist/compiled/next-server/app-route.runtime.prod.js")},9463:(e,t,r)=>{r.r(t),r.d(t,{headerHooks:()=>g,originalPathname:()=>b,patchFetch:()=>k,requestAsyncStorage:()=>h,routeModule:()=>l,serverHooks:()=>m,staticGenerationAsyncStorage:()=>d,staticGenerationBailout:()=>f});var o={};r.r(o),r.d(o,{POST:()=>u});var a=r(5419),s=r(9108),n=r(9678),i=r(8070);async function u(e){try{let t=await e.json();if(t.message){let e=t.message,r=e.chat.id,o=e.text,a=e.from.id;if("/start"===o)await c(r,`🎓 Welcome to the Course Learning Platform!
+
+Access premium educational content securely through our mini app.
+
+Click the button below to get started:`,{reply_markup:{inline_keyboard:[[{text:"\uD83D\uDCDA Open Course App",web_app:{url:"http://localhost:3000"}}]]}});else if("/help"===o)await c(r,`🤖 Course Learning Bot Commands:
+
+/start - Open the course app
+/help - Show this help message
+/status - Check your access status
+
+For full functionality, use the mini app interface.`);else if("/status"===o){let e=await p(a.toString());await c(r,e?`✅ You have access to premium courses!
+
+Click /start to open the app.`:`❌ You need to join our private channel to access courses.
+
+Join here: https://t.me/+JPNdO8oddSIxZjZk`)}}return i.Z.json({ok:!0})}catch(e){return console.error("Webhook error:",e),i.Z.json({error:"Webhook processing failed"},{status:500})}}async function c(e,t,r={}){let o=process.env.BOT_TOKEN;if(!o){console.error("BOT_TOKEN not configured");return}try{let a=await fetch(`https://api.telegram.org/bot${o}/sendMessage`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:e,text:t,parse_mode:"HTML",...r})});a.ok||console.error("Failed to send Telegram message:",await a.text())}catch(e){console.error("Error sending Telegram message:",e)}}async function p(e){try{let t=process.env.BOT_TOKEN,r=process.env.CHANNEL_CHAT_ID;if(!t||!r)return!1;let o=await fetch(`https://api.telegram.org/bot${t}/getChatMember`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:r,user_id:e})});if(!o.ok)return!1;let a=await o.json(),s=a.result?.status;return"member"===s||"administrator"===s||"creator"===s}catch(e){return console.error("Error verifying channel membership:",e),!1}}let l=new a.AppRouteRouteModule({definition:{kind:s.x.APP_ROUTE,page:"/api/bot/webhook/route",pathname:"/api/bot/webhook",filename:"route",bundlePath:"app/api/bot/webhook/route"},resolvedPagePath:"C:\\Users\\Jarvis\\Music\\NewPaid\\src\\app\\api\\bot\\webhook\\route.ts",nextConfigOutput:"",userland:o}),{requestAsyncStorage:h,staticGenerationAsyncStorage:d,serverHooks:m,headerHooks:g,staticGenerationBailout:f}=l,b="/api/bot/webhook/route";function k(){return(0,n.patchFetch)({serverHooks:m,staticGenerationAsyncStorage:d})}}};var t=require("../../../../webpack-runtime.js");t.C(e);var r=e=>t(t.s=e),o=t.X(0,[638,206],()=>r(9463));module.exports=o})();
